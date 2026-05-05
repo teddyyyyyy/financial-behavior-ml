@@ -2,16 +2,16 @@ from src.data import generate_data
 from src.train import train_models
 from src.predict import predict_chongxuan
 
-# 1. 產生資料
+# 1. Generate data
 df = generate_data()
 
-# 2. 訓練三個模型，並用 notebook 的方式找最佳分類 threshold
+# 2. Train three models, use a notebook to find the best threshold
 rf_reg, rf_save, rf_clf, best_threshold, threshold_df = train_models(df)
 
 print("===== Best Classification Threshold =====")
 print(best_threshold)
 
-# 3. 做完整預測分析
+# 3. Full predictive analysis 
 predict_chongxuan(
     rf_reg,
     rf_save,
