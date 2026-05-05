@@ -13,7 +13,7 @@ def predict_chongxuan(
     threshold=0.5,
 ):
 
-    # 建立資料
+    # Create data
     new_data = pd.DataFrame({
         "claimed_income": [claimed_income_value],
         "item_price": [item_price_value],
@@ -24,7 +24,7 @@ def predict_chongxuan(
     new_data = pd.get_dummies(new_data)
     new_data = new_data.reindex(columns=model_feature_cols, fill_value=0)
 
-    # 預測
+    # Predict
     pred_income = rf_reg.predict(new_data)[0]
     pred_savings = rf_save.predict(new_data)[0]
 
